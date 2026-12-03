@@ -78,6 +78,9 @@ get_interaction_from_ORA <- function(query,
       term_map_tmp <- gprofiler2::gconvert(query = query[[i]],
                                            organism = organism,
                                            target = sources)
+      if (is.null(res.ora[[i]]) || is.null(term_map_tmp)) {
+        next
+      }
       
       target_id <- (
         res.ora[[i]] %>%
@@ -106,9 +109,9 @@ get_interaction_from_ORA <- function(query,
         index = term_map[[i]]$target,
         value = "extended"
       )
-      class(res.graph) <-
-        c("list.interaction.igraph", "list.igraph")
     }
+    class(res.graph) <-
+      c("list.interaction.igraph", "list.igraph")
   } else {
     # query is not a list
     res.ora <- get_ORA(query = query,
@@ -119,13 +122,13 @@ get_interaction_from_ORA <- function(query,
                                          organism = organism,
                                          target = sources)
     
+    if (is.null(res.ora) || is.null(term_map_tmp)) {
+      return(NULL)
+    }
+    
     target_id <- (res.ora %>%
                     dplyr::filter(significant == signif.value) %>%
                     dplyr::pull(term_id))
-    
-    if (is.null(term_map_tmp)) {
-      return(NULL)
-    }
     term_map <- term_map_tmp %>%
       dplyr::filter(target %in% target_id) %>%
       dplyr::select(input, target) %>%
