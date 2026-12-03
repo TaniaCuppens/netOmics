@@ -51,9 +51,9 @@ devtools::install_github("abodein/netOmics")
 
 ## Citing
 
-*"Bodein, A., Scott-Boyer, M. P., Perin, O., Le Cao, K. A., & Droit, A. (2020). 
+*"Bodein, A., Scott-Boyer, M. P., Perin, O., Le Cao, K. A., & Droit, A. (2022). 
 Interpretation of network-based integration from multi-omics longitudinal data. 
-bioRxiv."*
+Nucleic Acids Research, 50(5), e27."*
 
 ## Maintainer
 Antoine Bodein (<antoine.bodein.1@ulaval.ca>)
