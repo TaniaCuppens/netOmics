@@ -279,7 +279,7 @@ Random.Walk.Restart.Multiplex <- function(x, MultiplexObject, Seeds,
   Score = numeric(length = N)
   
   rank_global <- data.frame(NodeNames = NodeNames, Score = Score)
-  rank_global$NodeNames <- gsub("_1", "", row.names(prox_vector)[seq_len(N)])
+  rank_global$NodeNames <- sub("_1$", "", row.names(prox_vector)[seq_len(N)])
   
   if (MeanType=="Geometric"){
     rank_global$Score <- geometric.mean(as.vector(prox_vector[,1]),L,N)    
