@@ -501,16 +501,15 @@ rwr_find_closest_type <- function(X,
     res <- list()
     for(seed_xi in seed){
         rwr.res.filtered <- dplyr::filter(rwr$rwr, SeedName == seed_xi) 
-        # fix to use pivot_longer with different cast columns (integer/logical,)
-        rwr.res.filtered <- rwr.res.filtered %>% t %>% t %>% as.data.frame()
+        # attributes cast to character so pivot_longer can stack them;
+        # Score stays numeric for top_n()
+        rwr.res.filtered <- rwr.res.filtered %>%
+            dplyr::mutate(dplyr::across(-c(NodeNames, Score, SeedName),
+                                        as.character))
         rwr.res.filtered <- tidyr::pivot_longer(rwr.res.filtered, 
                                                 names_to = "attribute", 
                                                 values_to = "value", 
-                                                -c(NodeNames, Score, SeedName),
-                                                #values_ptypes = 
-                                                #    list(value=character())
-                                                ) %>% 
-          dplyr::mutate(dplyr::across(dplyr::everything(), as.character))
+                                                -c(NodeNames, Score, SeedName))
         
         if(!is.null(user.attribute)){
             rwr.res.filtered <- dplyr::filter(rwr.res.filtered, 
@@ -520,6 +519,9 @@ rwr_find_closest_type <- function(X,
             rwr.res.filtered <- dplyr::filter(rwr.res.filtered, 
                                               value == user.value)
         }
+        # one row per node, so that 'top' counts nodes, not attributes
+        rwr.res.filtered <- dplyr::distinct(rwr.res.filtered, 
+                                            NodeNames, Score, SeedName)
         rwr.res.filtered <- dplyr::top_n(x = rwr.res.filtered, 
                                          n = top, 
                                          wt = Score) %>%
