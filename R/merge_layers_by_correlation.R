@@ -64,6 +64,8 @@ get_interaction_from_correlation <- function(X,
     res.corr <- cor(x = X, y = Y, method = "spearman")
     corr.graph <- abs(res.corr) >=
         threshold
+    # constant features give NA correlations, not links
+    corr.graph[is.na(corr.graph)] <- FALSE
     
     # graph
     res.graph <- igraph::graph_from_biadjacency_matrix(corr.graph, 
