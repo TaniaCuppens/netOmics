@@ -91,6 +91,9 @@ combine_layers <- function(graph1,
                                                                directed = FALSE)
         } else {
             interaction.graph <- igraph::as.undirected(interaction.df)
+            # cases 6 and 7 filter interaction.df as a data.frame
+            interaction.df <- igraph::as_data_frame(interaction.graph) %>%
+                dplyr::select(c("from", "to"))
         }
     }
     
