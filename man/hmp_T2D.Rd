@@ -8,7 +8,7 @@
 a list of data.frame
 \describe{
 \item{raw}{data.frame, raw data}
-\item{modelled}{data.frame, modelled data}
+\item{data}{data.frame, modelled data}
 \item{getCluster.res}{data.frame, clustering results from timeOmics}
 \item{getCluster.sparse.res}{data.frame, sparse clustering results from timeOmics}
 \item{interaction.biogrid}{data.frame, interactions from BioGRID database}
