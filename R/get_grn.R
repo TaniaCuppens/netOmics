@@ -66,6 +66,8 @@ get_grn <- function(X,
         # no clusteing info -> perform grn on all molecules
         mim <- minet::build.mim(X)
         grn.adj <- minet::aracne(mim)
+        # constant features give NA; igraph >= 2.2.0 refuses NA
+        grn.adj[is.na(grn.adj)] <- 0
         grn.graph <- igraph::graph_from_adjacency_matrix(grn.adj) %>% 
           igraph::as.undirected()
         
@@ -87,6 +89,8 @@ get_grn <- function(X,
         # for all
         mim <- minet::build.mim(X)
         grn.adj <- minet::aracne(mim)
+        # constant features give NA; igraph >= 2.2.0 refuses NA
+        grn.adj[is.na(grn.adj)] <- 0
         grn.graph <- igraph::graph_from_adjacency_matrix(grn.adj) %>% 
           igraph::as.undirected()
                                                          
@@ -117,6 +121,7 @@ get_grn <- function(X,
         for (i in names(mol_cluster)) {
             mim.cluster <- minet::build.mim(X.by.cluster[[i]])
             grn.adj.cluster <- minet::aracne(mim.cluster)
+            grn.adj.cluster[is.na(grn.adj.cluster)] <- 0
             grn.graph.cluster <- igraph::graph_from_adjacency_matrix(
                 grn.adj.cluster) %>% 
               igraph::as.undirected()
