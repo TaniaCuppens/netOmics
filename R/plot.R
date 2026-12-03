@@ -147,7 +147,8 @@ summary_plot_rwr_attributes <- function(X,
     gg.tmp <- ggplot2::ggplot(va.all, aes(x = seed, y = N, fill = type)) + 
         geom_bar(stat = "identity") +
         #scale_fill_identity(guide = "legend", labels = user.color$type) 
-        scale_fill_manual(values = user.color$color) + 
+        scale_fill_manual(values = purrr::set_names(user.color$color,
+                                                    user.color$type)) + 
         ylab("Node Types") + 
         xlab("Seeds") + 
         labs(fill = "Types") +
