@@ -275,8 +275,7 @@ plot_rwr_subnetwork <- function(X,
         left_join(user.color, by = c('type'))
     
     if(plot == TRUE){
-        # plot(X, ...)
-        plot(X)
+        plot(X, ...)
         
         if(legend == TRUE){
             # legend.graph.stats
