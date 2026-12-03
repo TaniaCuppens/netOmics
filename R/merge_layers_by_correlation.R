@@ -38,6 +38,7 @@ get_interaction_from_correlation <- function(X,
             stop("'X' must have the same number of rows")
         }
         X <- do.call(X, what = "cbind")
+        X <- X[, !duplicated(colnames(X)), drop = FALSE]
     } else {
         X <- validate_matrix_X(X)
     }
@@ -50,6 +51,7 @@ get_interaction_from_correlation <- function(X,
             stop("'Y' must have the same number of rows")
         }
         Y <- do.call(Y, what = "cbind")
+        Y <- Y[, !duplicated(colnames(Y)), drop = FALSE]
     } else {
         Y <- validate_matrix_X(Y, var.name = "'Y' ")
     }
