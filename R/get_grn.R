@@ -40,7 +40,7 @@
 #' 
 #' @importFrom minet build.mim aracne
 #' @importFrom magrittr %>%
-#' @importFrom dplyr select
+#' @importFrom dplyr select all_of
 #' @importFrom purrr map
 #' @importFrom igraph set_vertex_attr graph_from_adjacency_matrix as.undirected
 #' @export
@@ -108,7 +108,7 @@ get_grn <- function(X,
             mol_cluster, ~{
                 dplyr::select(
                     as.data.frame(X, check.names = FALSE),
-                    .x
+                    dplyr::all_of(.x)
                 )
             }
         )
