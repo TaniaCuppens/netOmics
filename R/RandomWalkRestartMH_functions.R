@@ -117,6 +117,7 @@ add.missing.nodes <- function (Layers,Nr_Layers,NodeNames) {
 
 
 #' @importFrom Matrix Diagonal bdiag
+#' @importFrom methods as
 #' @importFrom igraph as_adjacency_matrix is_weighted
 
 compute.adjacency.matrix <- function(x,delta = 0.5)
@@ -312,6 +313,7 @@ Random.Walk.Restart.Multiplex <- function(x, MultiplexObject, Seeds,
 }
 
 #' @method print RWRM_Results
+#' @importFrom utils head
 #' @export
 print.RWRM_Results <- function(x,...)
 {

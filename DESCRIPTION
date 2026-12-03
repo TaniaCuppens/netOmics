@@ -27,9 +27,11 @@ Imports:
     AnnotationDbi, 
     GO.db, 
     gprofiler2,
+    graphics,
     methods,
     Matrix,
-    stats
+    stats,
+    utils
 Suggests: 
     mixOmics,
     timeOmics,

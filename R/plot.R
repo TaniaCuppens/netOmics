@@ -210,6 +210,7 @@ summary_plot_rwr_attributes <- function(X,
 #' 
 #' 
 #' @import ggplot2
+#' @importFrom graphics legend title
 #' @export
 plot_rwr_subnetwork <- function(X,
                                 color = NULL, 
