@@ -150,46 +150,12 @@ get_interaction_from_database <- function(X,
                                         db, 
                                         ego, 
                                         type) {
+    # same subgraph as when db is given as an igraph
     db <- as.data.frame(db) %>%
         dplyr::select(c("from", "to"))  # checked colnames
-    db.all.nodes <- unique(c(db$from, db$to))
-    node.names <- intersect(X, db.all.nodes)
-    if (purrr::is_empty(node.names)) {
-        message("no shared elements between X and db, return empty graph")
-        db.subgraph <- igraph::make_empty_graph(directed = FALSE)
-    } else if (isTRUE(ego)) {
-        ego.db <- db %>%
-            dplyr::filter(.$from %in% node.names | .$to %in% node.names)
-        # ego.neighbors <- setdiff(db.all.nodes, node.names)
-        ego.neighbors <- setdiff(
-            unique(c(ego.db$from, ego.db$to)),
-            node.names
-        )
-        
-        db.subgraph <- igraph::graph_from_data_frame(ego.db, directed = FALSE)
-        db.subgraph <- igraph::set_vertex_attr(graph = db.subgraph, 
-                                               name = "mode", 
-                                               index = node.names, 
-                                               value = "core")
-        db.subgraph <- igraph::set_vertex_attr(graph = db.subgraph, 
-                                               name = "mode", 
-                                               index = ego.neighbors, 
-                                               value = "extended")
-    } else {
-        # ego = FALSE
-        ego.db <- db %>%
-            dplyr::filter(.$from %in% node.names & .$to %in% node.names)
-        
-        db.subgraph <- igraph::graph_from_data_frame(ego.db, directed = FALSE)
-        db.subgraph <- igraph::set_vertex_attr(graph = db.subgraph, 
-                                               name = "mode", 
-                                               value = "core")
-    }
-    
-    # return graph
-    db.subgraph <- igraph::set_vertex_attr(graph = db.subgraph, 
-                                           name = "type", 
-                                           value = type)
-    class(db.subgraph) <- c("interaction.igraph", "igraph")
-    return(db.subgraph)
+    .interaction_from_igraph(
+        X = X,
+        db = igraph::graph_from_data_frame(db, directed = FALSE),
+        ego = ego,
+        type = type)
 }
