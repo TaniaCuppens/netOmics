@@ -207,7 +207,7 @@ number of vertices and edges.
 If the vertices have different attributes, it also includes a summary of these.
 
 ```{r graph.rna, warning=FALSE}
-cluster.info.RNA <- timeOmics::getCluster(cluster.info, user.block = "RNA")
+cluster.info.RNA <- cluster.info[cluster.info$block == "RNA", ]
 graph.rna <- get_grn(X = hmp_T2D$data$RNA, cluster = cluster.info.RNA)
 
 # to get info about the network
@@ -232,7 +232,7 @@ degree neighbors can also be collected (option `user.ego = TRUE`)
 # Utility function to get the molecules by cluster
 get_list_mol_cluster <- function(cluster.info, user.block){
   require(timeOmics)
-    tmp <- timeOmics::getCluster(cluster.info, user.block) 
+    tmp <- cluster.info[cluster.info$block %in% user.block, ]
     res <- tmp %>% split(.$cluster) %>% 
         lapply(function(x) x$molecule)
     res[["All"]] <- tmp$molecule
@@ -306,15 +306,13 @@ graph.cyto <-  get_interaction_from_database(X = cyto_list,
 # get_graph_stats(graph.cyto)
 
 # METAB -> inference
-cluster.info.metab <-  timeOmics::getCluster(X = cluster.info, 
-                                             user.block = "METAB")
+cluster.info.metab <- cluster.info[cluster.info$block == "METAB", ]
 graph.metab <-  get_grn(X = hmp_T2D$data$METAB, 
                         cluster = cluster.info.metab)
 # get_graph_stats(graph.metab)
 
 # CLINICAL -> inference
-cluster.info.clinical <- timeOmics::getCluster(X = cluster.info, 
-                                               user.block = 'CLINICAL')
+cluster.info.clinical <- cluster.info[cluster.info$block == "CLINICAL", ]
 graph.clinical <- get_grn(X = hmp_T2D$data$CLINICAL,
                           cluster = cluster.info.clinical)
 # get_graph_stats(graph.clinical)
@@ -514,8 +512,8 @@ graph_cleaning <- function(X, cluster.info){
     va <- vertex_attr(X)
     viewed_mol <- c()
     for(omic in unique(cluster.info$block)){
-        mol <- intersect(cluster.info %>% dplyr::filter(.$block == omic) %>%
-                           pull(molecule), V(X)$name)
+        mol <- intersect(cluster.info$molecule[cluster.info$block == omic],
+                         V(X)$name)
         viewed_mol <- c(viewed_mol, mol)
         X <- set_vertex_attr(graph = X, 
                              name = "type", 

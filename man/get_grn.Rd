@@ -35,8 +35,8 @@ to remove low MI edges in triangles.
 \examples{
 data(hmp_T2D)
 # grn only on gene
-cluster.mRNA <- timeOmics::getCluster(hmp_T2D$getCluster.res, 
-                                      user.block = 'RNA')
+cluster.mRNA <- hmp_T2D$getCluster.res[
+    hmp_T2D$getCluster.res$block == 'RNA', ]
 X <- hmp_T2D$raw$RNA
 grn.res <- get_grn(X = hmp_T2D$raw$RNA, 
                    cluster = cluster.mRNA, 

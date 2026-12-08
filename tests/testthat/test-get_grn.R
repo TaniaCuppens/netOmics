@@ -7,7 +7,7 @@ context("get_grn")
 #' #grn.res <- get_grn(X = HeLa$raw$mRNA, cluster = cluster.mRNA, method = "aracne")
 #' 
 data("hmp_T2D")
-cluster.mRNA <- hmp_T2D$getCluster.res %>% dplyr::filter(block == "RNA")
+cluster.mRNA <- hmp_T2D$getCluster.res[hmp_T2D$getCluster.res$block == "RNA", ]
 X <- hmp_T2D$raw$RNA
 
 test_that("get_grn fails on invalid input - X", {
