@@ -381,7 +381,8 @@ interaction_df_gut <- get_interaction_from_correlation(X = omic_data,
 # and merge with full graph
 full.graph <- combine_layers(graph1 = full.graph,
                              graph2 = hmp_T2D$graph.gut,
-                             interaction.df = interaction_df_gut$All)
+                             interaction.df = igraph::as_data_frame(
+                                 interaction_df_gut))
 ```
 
 
@@ -405,8 +406,9 @@ interaction_df_clinical <- get_interaction_from_correlation(X = omic_data
 
 # and merge with full graph
 full.graph <- combine_layers(graph1 = full.graph,
-                             graph2 = hmp_T2D$graph.clinical, 
-                             interaction.df = interaction_df_clinical$All)
+                             graph2 = graph.clinical, 
+                             interaction.df = igraph::as_data_frame(
+                                 interaction_df_clinical))
 ```
 
 
@@ -429,7 +431,8 @@ interaction_df_metab <- get_interaction_from_correlation(X = omic_data,
 # and merge with full graph
 full.graph <- combine_layers(graph1 = full.graph, 
                              graph2 = graph.metab, 
-                             interaction.df = interaction_df_metab$All)
+                             interaction.df = igraph::as_data_frame(
+                                 interaction_df_metab))
 ```
 
 # Addition of supplemental layers
